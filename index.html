@@ -50,6 +50,8 @@
             font-size: 18px;
             transition: background 0.2s, color 0.2s;
             text-decoration: none;
+            background-color: transparent;
+            border: none;
         }
 
         .sidebar-icon:hover {
@@ -57,16 +59,12 @@
             color: var(--text-primary);
         }
 
+        /* Fixed Avatar Styling using direct background image for flawless mobile rendering */
         .sidebar-icon.avatar-container {
             border: 1px solid var(--text-secondary);
-            overflow: hidden;
-            padding: 0;
-        }
-
-        .sidebar-icon.avatar-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            background-image: url('https://static.wikia.nocookie.net/villains/images/5/58/Makoto_Kawashita.png');
+            background-size: cover;
+            background-position: center;
         }
 
         .spacer {
@@ -269,13 +267,11 @@
     <!-- Left Sidebar -->
     <aside>
         <div class="sidebar-icon" title="Menu">☰</div>
-        <div class="sidebar-icon" title="New Chat" onclick="showHome()">✨</div>
-        <div class="sidebar-icon" title="Arcade Shelf (Built Games)" onclick="toggleArcade()">🕹️</div>
+        <button class="sidebar-icon" title="New Chat" onclick="showHome()">✨</button>
+        <button class="sidebar-icon" title="Arcade Shelf (Built Games)" onclick="toggleArcade()">🕹️</button>
         <div class="sidebar-icon" title="Saved History">🕒</div>
         <div class="spacer"></div>
-        <div class="sidebar-icon avatar-container" title="Zain Persona (Genius Teen)">
-            <img src="https://static.wikia.nocookie.net/villains/images/5/58/Makoto_Kawashita.png" alt="Zain">
-        </div>
+        <div class="sidebar-icon avatar-container" title="Zain Persona (Genius Teen)"></div>
     </aside>
 
     <!-- Main Section -->
