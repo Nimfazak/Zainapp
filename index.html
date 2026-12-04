@@ -3,358 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zain AI - Dark Minimalist</title>
+    <title>Zain AI</title>
     <style>
-        :root {
-            --bg-color: #050505;
-            --surface-color: #111111;
-            --border-color: #222222;
-            --text-primary: #ffffff;
-            --text-secondary: #888888;
-            --hover-color: #1a1a1a;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            font-family: sans-serif;
             margin: 0;
-            padding: 0;
             display: flex;
             height: 100vh;
             overflow: hidden;
         }
-
-        /* Left Sidebar */
         aside {
             width: 64px;
-            background-color: var(--bg-color);
-            border-right: 1px solid var(--border-color);
+            border-right: 1px solid #222;
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 16px 0;
             gap: 16px;
-            z-index: 10;
         }
-
-        .sidebar-icon {
+        .icon {
             width: 40px;
             height: 40px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-size: 18px;
-            transition: background 0.2s, color 0.2s;
-            text-decoration: none;
-            background-color: transparent;
-            border: none;
+            color: #888;
+            background: #111;
         }
-
-        .sidebar-icon:hover {
-            background-color: var(--hover-color);
-            color: var(--text-primary);
-        }
-
-        /* Fixed Avatar Styling using direct background image for flawless mobile rendering */
-        .sidebar-icon.avatar-container {
-            border: 1px solid var(--text-secondary);
+        .avatar {
             background-image: url('https://static.wikia.nocookie.net/villains/images/5/58/Makoto_Kawashita.png');
             background-size: cover;
             background-position: center;
+            border: 1px solid #888;
         }
-
-        .spacer {
-            flex: 1;
-        }
-
-        /* Main App Area */
         main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            background-color: var(--bg-color);
-        }
-
-        /* Top Bar */
-        .top-bar {
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding: 0 24px;
-            gap: 16px;
-        }
-
-        .upgrade-btn {
-            background-color: #1f1f1f;
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* Center Content Container */
-        .content-container {
             flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 0 20px;
-            max-width: 700px;
-            margin: 0 auto;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        /* Hero / Infinity Greeting */
-        .hero-banner {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .infinity-logo {
-            font-size: 36px;
-            margin-bottom: 8px;
-            text-shadow: 0 0 15px rgba(255,255,255,0.4);
-        }
-
-        .hero-banner h1 {
-            font-size: 22px;
-            font-weight: 400;
-            margin: 0;
-            color: var(--text-primary);
-        }
-
-        /* Search / Input Box */
-        .search-box-wrapper {
-            width: 100%;
-            background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 28px;
-            display: flex;
-            align-items: center;
-            padding: 10px 16px;
-            gap: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            margin-bottom: 24px;
-        }
-
-        .search-prefix-btn {
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 20px;
-            cursor: pointer;
-            padding: 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .search-input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text-primary);
-            font-size: 15px;
-            outline: none;
-        }
-
-        .search-input::placeholder {
-            color: var(--text-secondary);
-        }
-
-        .search-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text-secondary);
-            font-size: 13px;
-        }
-
-        .model-selector {
-            background: #1a1a1a;
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        /* Prompt Chips / Suggestions */
-        .suggestions-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .suggestion-chip {
-            background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
-            padding: 12px 16px;
-            border-radius: 12px;
-            font-size: 14px;
-            color: var(--text-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .suggestion-chip:hover {
-            background-color: var(--hover-color);
-            color: var(--text-primary);
-            border-color: #444;
-        }
-
-        /* Arcade Screen (Toggled via side button) */
-        .arcade-screen {
-            display: none;
-            width: 100%;
-            background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
             padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .arcade-screen h3 {
-            margin: 0 0 15px 0;
-            font-size: 15px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
-        }
-
-        .arcade-card {
-            background: #000;
-            border: 1px solid var(--border-color);
-            padding: 12px 16px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .play-btn {
-            background: #fff;
-            color: #000;
-            border: none;
-            padding: 6px 12px;
-            font-weight: 600;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
         }
     </style>
 </head>
 <body>
-
-    <!-- Left Sidebar -->
     <aside>
-        <div class="sidebar-icon" title="Menu">☰</div>
-        <button class="sidebar-icon" title="New Chat" onclick="showHome()">✨</button>
-        <button class="sidebar-icon" title="Arcade Shelf (Built Games)" onclick="toggleArcade()">🕹️</button>
-        <div class="sidebar-icon" title="Saved History">🕒</div>
-        <div class="spacer"></div>
-        <div class="sidebar-icon avatar-container" title="Zain Persona (Genius Teen)"></div>
+        <div class="icon">☰</div>
+        <div class="icon">✨</div>
+        <div style="flex:1"></div>
+        <div class="icon avatar"></div>
     </aside>
-
-    <!-- Main Section -->
     <main>
-        <!-- Top Bar -->
-        <div class="top-bar">
-            <button class="upgrade-btn">✨ Level Up Lab</button>
-        </div>
-
-        <!-- Center Workspace -->
-        <div class="content-container">
-
-            <!-- Hero Greeting -->
-            <div class="hero-banner" id="heroBanner">
-                <div class="infinity-logo">♾️</div>
-                <h1>Hello, Farouk</h1>
-            </div>
-
-            <!-- Arcade View (Toggled) -->
-            <div class="arcade-screen" id="arcadeView">
-                <h3>🕹️ ZAIN'S CREATIVE SHELF (Made Projects & Games)</h3>
-                <div class="arcade-card">
-                    <span>🏎️ NaijaRacer3D (Godot Prototype)</span>
-                    <button class="play-btn" onclick="alert('Launching NaijaRacer3D...')">Test</button>
-                </div>
-                <div class="arcade-card">
-                    <span>🤖 Zain Web Terminal v1</span>
-                    <button class="play-btn" onclick="alert('Running live interface...')">Open</button>
-                </div>
-            </div>
-
-            <!-- Search / Input Bar -->
-            <div class="search-box-wrapper">
-                <button class="search-prefix-btn" title="Add Tool">+</button>
-                <input type="text" class="search-input" id="userInput" placeholder="Ask Zain...">
-                <div class="search-controls">
-                    <select class="model-selector">
-                        <option>Zain v1</option>
-                        <option>Genius</option>
-                    </select>
-                    <span>🎙️</span>
-                </div>
-            </div>
-
-            <!-- Suggestion Chips -->
-            <div class="suggestions-list" id="suggestionsList">
-                <div class="suggestion-chip" onclick="selectPrompt('Turn me into a game developer')">
-                    🎮 Turn me into a game developer
-                </div>
-                <div class="suggestion-chip" onclick="selectPrompt('Show my built Python & Godot projects')">
-                    🐍 Show my built Python & Godot projects
-                </div>
-            </div>
-
-        </div>
+        <div style="font-size: 36px; margin-bottom: 10px;">♾️</div>
+        <h1>Hello, Farouk</h1>
     </main>
-
-    <script>
-        function toggleArcade() {
-            const arcade = document.getElementById('arcadeView');
-            const banner = document.getElementById('heroBanner');
-            const suggestions = document.getElementById('suggestionsList');
-
-            if (arcade.style.display === 'block') {
-                arcade.style.display = 'none';
-                banner.style.display = 'block';
-                suggestions.style.display = 'flex';
-            } else {
-                arcade.style.display = 'block';
-                banner.style.display = 'none';
-                suggestions.style.display = 'none';
-            }
-        }
-
-        function showHome() {
-            document.getElementById('arcadeView').style.display = 'none';
-            document.getElementById('heroBanner').style.display = 'block';
-            document.getElementById('suggestionsList').style.display = 'flex';
-        }
-
-        function selectPrompt(text) {
-            document.getElementById('userInput').value = text;
-        }
-    </script>
 </body>
 </html>
